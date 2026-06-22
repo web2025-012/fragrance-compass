@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はじめてのフレグランス選び</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+  :root {
+    --ink:     #1a1814;
+    --soft:    #6b6560;
+    --line:    #d8d2c8;
+    --cream:   #f7f4ef;
+    --gold:    #b89a6a;
+    --white:   #ffffff;
+    --unit-bg: #f2ede6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.85;
+    font-size: 15px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 64px 32px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(184,154,106,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 6vw, 46px);
+    line-height: 1.25;
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em;
+  }
+  .hero-rule {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    margin: 24px auto 0;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    display: flex;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .progress-step {
+    flex: 1;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--soft);
+    border-right: 1px solid var(--line);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .progress-step:last-child { border-right: none; }
+  .progress-step.active {
+    background: var(--ink);
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .progress-step:hover:not(.active) { background: var(--line); }
+
+  /* ── UNITS ── */
+  .unit { display: none; }
+  .unit.active { display: block; }
+
+  .unit-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 52px 24px 80px;
+  }
+
+  .unit-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .unit-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(22px, 5vw, 32px);
+    line-height: 1.3;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  p { margin-bottom: 1.1em; color: var(--ink); }
+  p:last-child { margin-bottom: 0; }
+
+  .lead {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--soft);
+    margin-bottom: 32px;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 22px 20px;
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .card-bar-wrap {
+    height: 3px;
+    background: var(--line);
+    margin-bottom: 10px;
+  }
+  .card-bar {
+    height: 100%;
+    background: var(--gold);
+  }
+  .card-body { font-size: 13px; color: var(--soft); line-height: 1.7; }
+
+  /* ── SCENT CHIPS ── */
+  .scent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .scent-card {
+    border: 1px solid var(--line);
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .scent-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .scent-floral::before  { background: #d4a0b0; }
+  .scent-citrus::before  { background: #e8c56a; }
+  .scent-woody::before   { background: #a07850; }
+  .scent-oriental::before{ background: #8b5e8b; }
+  .scent-gourmand::before{ background: #c87040; }
+  .scent-others::before  { background: #888; }
+
+  .scent-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    margin-bottom: 2px;
+  }
+  .scent-en {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .scent-desc { font-size: 13px; color: var(--soft); line-height: 1.65; }
+  .scent-tag-row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .scent-tag {
+    font-size: 11px;
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    color: var(--soft);
+  }
+
+  /* ── MAP ── */
+  .map-wrap {
+    margin: 32px 0 24px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 24px 16px;
+  }
+  .map-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--soft);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .map-note {
+    font-size: 12px;
+    color: var(--soft);
+    line-height: 1.7;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ── STEPS ── */
+  .step-list { margin: 24px 0; }
+  .step-item {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 22px;
+    align-items: flex-start;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 32px;
+  }
+  .step-body { flex: 1; }
+  .step-heading {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .step-text { font-size: 13px; color: var(--soft); line-height: 1.7; }
+
+  /* ── QUIZ ── */
+  .quiz-wrap { margin: 16px 0; }
+  .quiz-card {
+    border: 1px solid var(--line);
+    padding: 24px 22px;
+    margin-bottom: 18px;
+    background: var(--white);
+  }
+  .quiz-profile {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--soft);
+    margin-bottom: 14px;
+    line-height: 1.65;
+  }
+  .quiz-q {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.15s, border-color 0.15s;
+    background: var(--white);
+    text-align: left;
+    width: 100%;
+    line-height: 1.5;
+  }
+  .quiz-opt:hover:not(:disabled) { background: var(--cream); }
+  .quiz-opt.correct  { background: #eef6ee; border-color: #7ab87a; color: #2d6e2d; }
+  .quiz-opt.wrong    { background: #fdf0f0; border-color: #d08080; color: #8b2020; }
+  .quiz-opt:disabled { cursor: default; }
+  .opt-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--gold);
+    min-width: 16px;
+    padding-top: 1px;
+  }
+  .quiz-feedback {
+    margin-top: 10px;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--line);
+    color: var(--soft);
+    display: none;
+    line-height: 1.65;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { border-color: #7ab87a; }
+  .quiz-feedback.ng { border-color: #d08080; }
+
+  .score-panel {
+    display: none;
+    background: var(--ink);
+    color: var(--white);
+    padding: 36px 24px;
+    text-align: center;
+    margin-top: 28px;
+  }
+  .score-panel.show { display: block; }
+  .score-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .score-label { font-size: 12px; letter-spacing: 0.15em; color: rgba(255,255,255,0.5); margin-top: 6px; }
+  .score-msg { margin-top: 16px; font-size: 14px; color: rgba(255,255,255,0.75); }
+
+  /* ── NAV ── */
+  .unit-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 52px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .btn {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    padding: 11px 28px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn:hover { background: var(--ink); color: var(--white); }
+  .btn-primary { background: var(--ink); color: var(--white); }
+  .btn-primary:hover { background: #2e2b26; }
+  .btn:disabled { opacity: 0.3; cursor: default; }
+  .btn:disabled:hover { background: transparent; color: var(--ink); }
+
+  .page-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--soft);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── MISC ── */
+  .tip {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--soft);
+    margin: 20px 0;
+    line-height: 1.7;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 28px 0;
+  }
+
+  @media (max-width: 480px) {
+    .progress-step { font-size: 10px; padding: 8px 2px; }
+    .card-grid, .scent-grid { grid-template-columns: 1fr; }
+  }
+
+.intro {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 24px;
+}
+.intro-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.intro-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-family: 'Cormorant Garamond', serif;
+}
+@media (max-width: 480px) {
+  .intro-inner { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">Fragrance Guide</p>
+  <h1>初めての<br><em>フレグランス</em>選び</h1>
+  <p class="hero-sub">自分のライフスタイルと香りをつなぐ</p>
+  <div class="hero-rule"></div>
+</header>
+
+<section class="intro">
+  <div class="intro-inner">
+    <div class="intro-goal">
+      <p class="intro-label">この教材を終えると</p>
+      <p>フレグランスの種類の違いがわかり、自分のライフスタイルや好みに合わせてフレグランスを選べるようになります。</p>
+    </div>
+    <div class="intro-check">
+      <p class="intro-label">はじめる前に</p>
+      <p>あなたは今、自分に合うフレグランスを選べますか？香りの好みは人によって異なります。この教材では「あなたらしい選び方」を一緒に考えていきます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<nav class="progress-bar" id="progressBar">
+  <div class="progress-step active" onclick="goTo(0)">種類と濃度</div>
+  <div class="progress-step" onclick="goTo(1)">香り系統</div>
+  <div class="progress-step" onclick="goTo(2)">フレグランスマップ</div>
+  <div class="progress-step" onclick="goTo(3)">ワーク</div>
+</nav>
+
+<!-- ===== UNIT 1: 種類と濃度 ===== -->
+<section class="unit active" id="unit-0">
+  <div class="unit-inner">
+    <p class="unit-label">Unit 01</p>
+    <h2 class="unit-title">フレグランスの種類と濃度</h2>
+    <div class="tip">
+      <strong>POINT</strong><br>
+      賦香率によって使えるシーンが変わります。どの賦香率がどのシーンに合うのか意識しながら読んでみましょう！
+    </div>
+    <p class="lead">同じ「ローズ」の香りなのに、オードトワレとパルファム、ボディミストでは印象・匂いが全く違います。なぜなのでしょう。「香水」と一口に言っても、その種類はさまざまです。違いを知ることで、シーンや気分に合わせた使い分けができるようになります。</p>
+    <p class="lead">香水の主成分は香料とアルコール、蒸留水。賦香率（香水全体に占める香料の割合）が高いと濃度が高く、持続時間が長い。賦香率が低いと濃度が低く、持続時間が短いのが特徴です。</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-name">パルファム</div>
+        <div class="card-sub">Parfum · 賦香率 15〜30%</div>
+        <div class="card-bar-wrap"><div class="card-bar" style="width:95%"></div></div>
+        <div class="card-body">最も濃度の高い香水。パーティなどの特別な日におすすめ。香りが非常に強く、普段使いには向かない。下半身に一滴だけつけるなどの工夫が必要。かなり上級者向け。〈持続時間：5〜7時間〉</div>
+      </div>
+      <div class="card">
+        <div class="card-name">オードパルファム（オードパルファン）</div>
+        <div class="card-sub">Eau de Parfum (EDP) · 10〜15%</div>
+        <div class="card-bar-wrap"><div class="card-bar" style="width:73%"></div></div>
+        <div class="card-body">香りは少し強め、香水らしく使いやすい濃度。深みのある香りが多い。高温多湿の夏に使用する場合は注意。オフィスや学校には向かないこともある。〈持続時間：4〜5時間〉</div>
+      </div>
+      <div class="card">
+        <div class="card-name">オードトワレ</div>
+        <div class="card-sub">Eau de Toilette (EDT) · 5〜10%</div>
+        <div class="card-bar-wrap"><div class="card-bar" style="width:48%"></div></div>
+        <div class="card-body">誰でも気軽に使いやすい濃度。普段使いしやすい。初心者の方はおすすめ。持続時間は長くはないため、何度がつけ直す必要がある。〈持続時間：3〜4時間〉</div>
+      </div>
+      <div class="card">
+        <div class="card-name">オーデコロン</div>
+        <div class="card-sub">Eau de Cologne (EDC)· 3〜5%</div>
+        <div class="card-bar-wrap"><div class="card-bar" style="width:26%"></div></div>
+        <div class="card-body">EDTよりもさらに気軽に使える濃度。カジュアルで普段使いしやすい。夏やオフィスでも気兼ねなく使えるが、つけ直しは必須。〈持続時間：1〜2時間〉</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:20px; margin-bottom:16px;">ミスト類の違い</h3>
+    <p class="lead">「香水（パルファム類）」とは異なるカテゴリーとして、ミスト類があります。<br>香水と成分の違いはアルコール濃度が低く、ボディミストは極めて少ない。</p>
+
+    <div class="card-grid" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-name">ボディミスト</div>
+        <div class="card-sub">Body Mist · 肌の保湿目的</div>
+        <div class="card-bar-wrap"><div class="card-bar" style="width:15%"></div></div>
+        <div class="card-body">美容・保湿成分が含まれているので肌だけでなく、髪に吹きかけて使えるものもある。ナチュラルな優しい香りをまとうことができる。持続時間は1～2時間ほど。</div>
+      </div>
+      <div class="card">
+        <div class="card-name">フレグランスミスト</div>
+        <div class="card-sub">Fragrance Mist · 軽い芳香目的</div>
+        <div class="card-bar-wrap"><div class="card-bar" style="width:20%"></div></div>
+        <div class="card-body">肌や髪、空間にほんのりと香りをつけるための製品。水の比率が高く、香りは自然に消えていくのが特徴。</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>どれを選ぶ？</strong><br>
+      「自分の印象を残したい」→ オードパルファム以上<br>
+      「すれ違いに気づいてもらいたい」→ オードトワレ<br>
+      「自分だけのリフレッシュ」→ オーデコロン・ミスト類
+    </div>
+
+    <div class="unit-nav">
+      <button class="btn" disabled>← 前へ</button>
+      <span class="page-num">1 / 4</span>
+      <button class="btn btn-primary" onclick="goTo(1)">次へ →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIT 2: 香り系統 ===== -->
+<section class="unit" id="unit-1">
+  <div class="unit-inner">
+    <p class="unit-label">Unit 02</p>
+    <h2 class="unit-title">香り系統を知る</h2>
+    
+    <div class="tip">
+      <strong>POINT</strong><br>
+      香りの種類について学びます。それぞれの特徴を見て、自分のイメージに近いものを探してみましょう！
+    </div>
+
+    <p class="lead">フレグランスの香りは系統で分類されます。主要な5種類を覚えておくと、選ぶときの手がかりになります。</p>
+
+    <div class="scent-grid">
+      <div class="scent-card scent-floral">
+        <div class="scent-name">フローラル系</div>
+        <div class="scent-en">FLORAL</div>
+        <div class="scent-desc">ローズ・ジャスミン・ピオニーなど、花の香りを中心に構成。華やかで清潔感があり、上品。長い間女性を中心に愛されてきた系統。</div>
+        <div class="scent-tag-row">
+          <span class="scent-tag">華やか</span>
+          <span class="scent-tag">清潔感</span>
+          <span class="scent-tag">初心者向け</span>
+        </div>
+      </div>
+      <div class="scent-card scent-citrus">
+        <div class="scent-name">シトラス系</div>
+        <div class="scent-en">CITRUS / FRESH</div>
+        <div class="scent-desc">レモン・グレープフルーツ・ベルガモットなど柑橘類を基調とした爽やかな香り。活動的でクリーン、万人受けしやすい。</div>
+        <div class="scent-tag-row">
+          <span class="scent-tag">爽やか</span>
+          <span class="scent-tag">活動的</span>
+          <span class="scent-tag">ユニセックス</span>
+        </div>
+      </div>
+      <div class="scent-card scent-woody">
+        <div class="scent-name">ウッディ系</div>
+        <div class="scent-en">WOODY</div>
+        <div class="scent-desc">シダーウッド・サンダルウッド・ベチバーなど木や土を想わせ、温かみを感じる香り。30歳以降の大人な雰囲気を引き立たせることができる。</div>
+        <div class="scent-tag-row">
+          <span class="scent-tag">落ち着き</span>
+          <span class="scent-tag">知的</span>
+          <span class="scent-tag">ユニセックス</span>
+        </div>
+      </div>
+      <div class="scent-card scent-oriental">
+        <div class="scent-name">オリエンタル系</div>
+        <div class="scent-en">ORIENTAL / AMBER</div>
+        <div class="scent-desc">アンバー・スパイス・バニラなどを組み合わせたエキゾチックな香り。夜や冬のシーンに映える。</div>
+        <div class="scent-tag-row">
+          <span class="scent-tag">重厚感</span>
+          <span class="scent-tag">色気</span>
+          <span class="scent-tag">夜・冬向き</span>
+        </div>
+      </div>
+      <div class="scent-card scent-gourmand">
+        <div class="scent-name">グルマン系</div>
+        <div class="scent-en">GOURMAND</div>
+        <div class="scent-desc">バニラ・キャラメル・チョコレートなど食べ物を想わせる甘い香り。可愛らしく個性的な印象。</div>
+        <div class="scent-tag-row">
+          <span class="scent-tag">甘い</span>
+          <span class="scent-tag">可愛らしい</span>
+          <span class="scent-tag">幸福感</span>
+        </div>
+      </div>
+      <div class="scent-card scent-others">
+        <div class="scent-name">その他の系統</div>
+        <div class="scent-en">OTHERS</div>
+        <div class="scent-desc">マリン（海・水）、ムスク（やわらかい肌の香り）、ハーバル（ハーブ・植物）、パウダリー（パウダーのような柔らかさ）など。</div>
+        <div class="scent-tag-row">
+          <span class="scent-tag">マリン</span>
+          <span class="scent-tag">ムスク</span>
+          <span class="scent-tag">ハーバル</span>
+          <span class="scent-tag">パウダリー</span>
+        </div>
+      </div>
+    </div>
+
+    <table style="width:100%; border-collapse:collapse; margin:28px 0; font-size:13px;">
+  <thead>
+    <tr style="border-bottom:2px solid var(--gold);">
+      <th style="text-align:left; padding:8px 10px; color:var(--gold); font-family:'Cormorant Garamond',serif; letter-spacing:0.1em; font-weight:400;">シーン</th>
+      <th style="text-align:left; padding:8px 10px; color:var(--gold); font-family:'Cormorant Garamond',serif; letter-spacing:0.1em; font-weight:400;">おすすめ系統</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid var(--line);">
+      <td style="padding:10px; color:var(--soft);"> ・ビジネス</td>
+      <td style="padding:10px;">シトラス、ウッディ</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--line);">
+      <td style="padding:10px; color:var(--soft);"> ・友人・カジュアル</td>
+      <td style="padding:10px;">シトラス、フローラル、グルマン</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--line);">
+      <td style="padding:10px; color:var(--soft);"> ・デート</td>
+      <td style="padding:10px;">フローラル、オリエンタル、グルマン</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--line);">
+      <td style="padding:10px; color:var(--soft);"> ・アウトドア・スポーツ</td>
+      <td style="padding:10px;">シトラス、マリン</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; color:var(--soft);"> ・おうち時間</td>
+      <td style="padding:10px;">オリエンタル、グルマン</td>
+    </tr>
+  </tbody>
+</table>
+
+    <div class="tip">
+      <strong>ノートについて</strong><br>
+      香水は時間とともに香りが変化します。つけてから約5～10分の軽やかな「トップノート」、約30～2時間のメインの香り「ミドルノート」、約2時間から最後まで香る「ラストノート」の3段階があります。試香する際はトップだけで判断せず、少し時間をおいて確認しましょう。
+    </div>
+
+    <div class="unit-nav">
+      <button class="btn" onclick="goTo(0)">← 前へ</button>
+      <span class="page-num">2 / 4</span>
+      <button class="btn btn-primary" onclick="goTo(2)">次へ →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIT 3: フレグランスマップ ===== -->
+<section class="unit" id="unit-2">
+  <div class="unit-inner">
+    <p class="unit-label">Unit 03</p>
+    <h2 class="unit-title">フレグランスマップを読む</h2>
+    
+    <div class="tip">
+      <strong>POINT</strong><br>
+      系統で分けても、その中でも香りに違いがあります。自分が好む系統はどんな香りなのでしょう。マップで確認してみましょう！
+    </div>
+
+    <p class="lead">フレグランスマップとは、香りの系統を「軸」で整理した地図です。マップの読み方さえわかれば、どのブランドのマップも使いこなせます。</p>
+
+    <div class="map-wrap">
+      <p class="map-title">Fragrance Map</p>
+      <svg viewBox="-20 0 600 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto;">
+        <!-- grid lines -->
+        <line x1="280" y1="30" x2="280" y2="390" stroke="#d8d2c8" stroke-width="1"/>
+        <line x1="40"  y1="210" x2="520" y2="210" stroke="#d8d2c8" stroke-width="1"/>
+
+        <!-- axis labels -->
+        <text x="280" y="20" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" fill="#b89a6a" letter-spacing="2">LIGHT</text>
+        <text x="280" y="408" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" fill="#b89a6a" letter-spacing="2">DEEP</text>
+        <text x="-10" y="214" text-anchor="start" font-family="Cormorant Garamond,serif" font-size="12" fill="#b89a6a" letter-spacing="1">SWEET</text>
+        <text x="530" y="214" text-anchor="start" font-family="Cormorant Garamond,serif" font-size="12" fill="#b89a6a" letter-spacing="1">DRY</text>
+
+        <!-- axis arrows -->
+        <polygon points="280,26 276,36 284,36" fill="#b89a6a"/>
+        <polygon points="280,394 276,384 284,384" fill="#b89a6a"/>
+        <polygon points="36,210 46,206 46,214" fill="#b89a6a"/>
+        <polygon points="524,210 514,206 514,214" fill="#b89a6a"/>
+
+        <!-- FLORAL bubble -->
+        <ellipse cx="190" cy="130" rx="72" ry="48" fill="#f5e8ed" stroke="#d4a0b0" stroke-width="1.2"/>
+        <text x="190" y="125" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="12" font-weight="500" fill="#8b4060">フローラル</text>
+        <text x="190" y="141" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10" fill="#b07090" letter-spacing="1">FLORAL</text>
+
+        <!-- CITRUS bubble -->
+        <ellipse cx="380" cy="110" rx="68" ry="44" fill="#fdf6e0" stroke="#e8c56a" stroke-width="1.2"/>
+        <text x="380" y="105" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="12" font-weight="500" fill="#806020">シトラス</text>
+        <text x="380" y="121" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10" fill="#a08040" letter-spacing="1">CITRUS</text>
+
+        <!-- WOODY bubble -->
+        <ellipse cx="390" cy="305" rx="72" ry="48" fill="#f5ece4" stroke="#c09060" stroke-width="1.2"/>
+        <text x="390" y="300" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="12" font-weight="500" fill="#604020">ウッディ</text>
+        <text x="390" y="316" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10" fill="#906040" letter-spacing="1">WOODY</text>
+
+        <!-- ORIENTAL bubble -->
+        <ellipse cx="200" cy="320" rx="72" ry="46" fill="#f0e8f4" stroke="#a07ab0" stroke-width="1.2"/>
+        <text x="200" y="315" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="12" font-weight="500" fill="#503070">オリエンタル</text>
+        <text x="200" y="331" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10" fill="#7050a0" letter-spacing="1">ORIENTAL</text>
+
+        <!-- GOURMAND bubble -->
+        <ellipse cx="175" cy="250" rx="60" ry="38" fill="#fceee4" stroke="#d08060" stroke-width="1.2"/>
+        <text x="175" y="245" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="12" font-weight="500" fill="#703020">グルマン</text>
+        <text x="175" y="261" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10" fill="#a06040" letter-spacing="1">GOURMAND</text>
+
+        <!-- OTHERS small -->
+        <ellipse cx="390" cy="195" rx="50" ry="30" fill="#f0f0f0" stroke="#aaaaaa" stroke-width="1"/>
+        <text x="390" y="191" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="11" fill="#666">マリン/ムスク</text>
+        <text x="390" y="205" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" fill="#999" letter-spacing="1">MARINE / MUSK</text>
+      </svg>
+      <p class="map-note">
+        <strong>マップの読み方：</strong>縦軸は香りの「重さ」を表し、上に行くほど軽やか・爽やか、下に行くほど重厚・官能的です。横軸は香りのイメージを表し、左が女性的・甘め、右が男性的・スポーティーです。どのブランドのマップも基本的にこの2軸で構成されていますが、項目名が違う場合もあります。（SWEET→SOFT etc.）<br><br>
+        <strong>使い方のコツ：</strong>まず「縦軸のどちら向き（軽い・重い）が好きか」を確認し、次に「横軸のどちら向き（甘い・スポーティー）が好きか」を確認すると、自分の位置が見えてきます。
+      </p>
+    </div>
+
+    <div class="unit-nav">
+      <button class="btn" onclick="goTo(1)">← 前へ</button>
+      <span class="page-num">3 / 4</span>
+      <button class="btn btn-primary" onclick="goTo(3)">ワークへ →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIT 4: ワーク ===== -->
+<section class="unit" id="unit-3">
+  <div class="unit-inner">
+    <p class="unit-label">Unit 04</p>
+    <h2 class="unit-title">ワーク：フレグランスを選んでみよう</h2>
+    <p class="lead">学んだ知識を使って、人物情報から最適なフレグランスを選んでみましょう。5問中4問正解で合格です。</p>
+
+    <div class="quiz-wrap" id="quizWrap">
+<!-- Q1 -->
+ <div class="quiz-card" id="q1">
+  <div class="quiz-profile">
+    <strong>Kさん（10代・女性）</strong><br>
+    学校帰りに友達とカフェに行く。甘くて可愛い香りを楽しみたいけど、強すぎない程度にしたい。
+  </div>
+  <p class="quiz-q">最も適した組み合わせはどれですか？</p>
+  <div class="quiz-options">
+    <button class="quiz-opt" onclick="answer(this,1,true)"><span class="opt-letter">A</span>グルマン系 ＋ オードトワレ</button>
+    <button class="quiz-opt" onclick="answer(this,1,false)"><span class="opt-letter">B</span>オリエンタル系 ＋ パルファム</button>
+    <button class="quiz-opt" onclick="answer(this,1,false)"><span class="opt-letter">C</span>ウッディ系 ＋ オードパルファム</button>
+    <button class="quiz-opt" onclick="answer(this,1,false)"><span class="opt-letter">D</span>シトラス系 ＋ パルファム</button>
+  </div>
+  <div class="quiz-feedback" id="fb1">甘くて可愛い香り → グルマン系。強すぎない程度 → オードトワレがちょうどいい濃度です。オリエンタル系やパルファムは重すぎてカジュアルな場面には向きません。</div>
+</div>
+
+<!-- Q2 -->
+<div class="quiz-card" id="q2">
+  <div class="quiz-profile">
+    <strong>Lさん（20代・男性）</strong><br>
+    朝のジョギング後にそのまま友人と会う。さっぱりしつつも香りを少し残したい。
+  </div>
+  <p class="quiz-q">最も適した組み合わせはどれですか？</p>
+  <div class="quiz-options">
+    <button class="quiz-opt" onclick="answer(this,2,false)"><span class="opt-letter">A</span>フローラル系 ＋ オードパルファム</button>
+    <button class="quiz-opt" onclick="answer(this,2,true)"><span class="opt-letter">B</span>シトラス系 ＋ オードトワレ</button>
+    <button class="quiz-opt" onclick="answer(this,2,false)"><span class="opt-letter">C</span>オリエンタル系 ＋ パルファム</button>
+    <button class="quiz-opt" onclick="answer(this,2,false)"><span class="opt-letter">D</span>グルマン系 ＋ オードトワレ</button>
+  </div>
+  <div class="quiz-feedback" id="fb2">ジョギング後・さっぱり → シトラス系。香りを少し残したい → オーデコロンより持続するオードトワレが最適。オリエンタルやグルマンは汗と混ざると不快になりやすいです。</div>
+</div>
+
+<!-- Q3 -->
+<div class="quiz-card" id="q3">
+  <div class="quiz-profile">
+    <strong>Mさん（30代・女性）</strong><br>
+    週末のピクニックに使いたい。自然の中で浮かない、爽やかで軽い香りがいい。
+  </div>
+  <p class="quiz-q">最も適した組み合わせはどれですか？</p>
+  <div class="quiz-options">
+    <button class="quiz-opt" onclick="answer(this,3,false)"><span class="opt-letter">A</span>ウッディ系 ＋ オードパルファム</button>
+    <button class="quiz-opt" onclick="answer(this,3,false)"><span class="opt-letter">B</span>オリエンタル系 ＋ オードトワレ</button>
+    <button class="quiz-opt" onclick="answer(this,3,true)"><span class="opt-letter">C</span>シトラス系 ＋ オーデコロン</button>
+    <button class="quiz-opt" onclick="answer(this,3,false)"><span class="opt-letter">D</span>グルマン系 ＋ オードパルファム</button>
+  </div>
+  <div class="quiz-feedback" id="fb3">自然・爽やか・軽い → シトラス系。屋外で気軽に使えるオーデコロンの軽さがピクニックにぴったりです。ウッディやオリエンタルは自然の場面には重すぎます。</div>
+</div>
+
+<!-- Q4 -->
+<div class="quiz-card" id="q4">
+  <div class="quiz-profile">
+    <strong>Nさん（40代・女性）</strong><br>
+    職場の女性へのプレゼントを探している。好みがわからないので万人受けしやすい香りにしたい。
+  </div>
+  <p class="quiz-q">最も適した組み合わせはどれですか？</p>
+  <div class="quiz-options">
+    <button class="quiz-opt" onclick="answer(this,4,false)"><span class="opt-letter">A</span>オリエンタル系 ＋ パルファム</button>
+    <button class="quiz-opt" onclick="answer(this,4,false)"><span class="opt-letter">B</span>グルマン系 ＋ オードパルファム</button>
+    <button class="quiz-opt" onclick="answer(this,4,true)"><span class="opt-letter">C</span>フローラル系 ＋ オードトワレ</button>
+    <button class="quiz-opt" onclick="answer(this,4,false)"><span class="opt-letter">D</span>ウッディ系 ＋ パルファム</button>
+  </div>
+  <div class="quiz-feedback" id="fb4">万人受け・職場 → 王道で清潔感のあるフローラル系が最適。オードトワレなら濃すぎず職場でも使いやすい。オリエンタルやパルファムは個性が強く好みが分かれます。</div>
+</div>
+
+<!-- Q5 -->
+<div class="quiz-card" id="q5">
+  <div class="quiz-profile">
+    <strong>Oさん（20代・男性）</strong><br>
+    初めてフレグランスを買う。職場でもプライベートでも使いたい、汎用性の高いものがいい。
+  </div>
+  <p class="quiz-q">最も適した組み合わせはどれですか？</p>
+  <div class="quiz-options">
+    <button class="quiz-opt" onclick="answer(this,5,false)"><span class="opt-letter">A</span>オリエンタル系 ＋ パルファム</button>
+    <button class="quiz-opt" onclick="answer(this,5,false)"><span class="opt-letter">B</span>グルマン系 ＋ オードパルファム</button>
+    <button class="quiz-opt" onclick="answer(this,5,false)"><span class="opt-letter">C</span>フローラル系 ＋ オードトワレ</button>
+    <button class="quiz-opt" onclick="answer(this,5,true)"><span class="opt-letter">D</span>シトラス系 ＋ オードトワレ</button>
+  </div>
+  <div class="quiz-feedback" id="fb5">初心者・汎用性・職場もプライベートも → 万人受けするシトラス系が最適。オードトワレなら職場でも使える程よい濃度です。オリエンタルやグルマンは個性が強く場面を選びます。</div>
+</div>
+
+    <!-- Score -->
+    <div class="score-panel" id="scorePanel">
+      <div class="score-num" id="scoreNum">0</div>
+      <div class="score-label">/ 5問</div>
+      <p class="score-msg" id="scoreMsg"></p>
+    </div>
+
+    <div class="unit-nav">
+      <button class="btn" onclick="goTo(2)">← 前へ</button>
+      <span class="page-num">4 / 4</span>
+      <button class="btn" disabled>終了</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  let current = 0;
+  let scores = {};
+
+  function goTo(n) {
+    document.querySelectorAll('.unit').forEach((u, i) => u.classList.toggle('active', i === n));
+    document.querySelectorAll('.progress-step').forEach((s, i) => s.classList.toggle('active', i === n));
+    current = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function answer(btn, qNum, isCorrect) {
+    const card = document.getElementById('q' + qNum);
+    const opts = card.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById('fb' + qNum);
+
+    opts.forEach(o => { o.disabled = true; });
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      opts.forEach(o => {
+        if (o.getAttribute('onclick').includes('true')) o.classList.add('correct');
+      });
+    }
+    fb.classList.add('show', isCorrect ? 'ok' : 'ng');
+    scores[qNum] = isCorrect;
+
+    if (Object.keys(scores).length === 5) showScore();
+  }
+
+  function showScore() {
+    const total = Object.values(scores).filter(Boolean).length;
+    const panel = document.getElementById('scorePanel');
+    document.getElementById('scoreNum').textContent = total;
+    const msgs = {
+      5: '完璧です！フレグランス選びの基本が身についています。',
+      4: '合格です。香りの選び方の基本をしっかり理解できています。',
+      3: 'あと一歩！種類と香り系統をもう一度確認してみましょう。',
+      2: '教材を読み直して、もう一度挑戦してみてください。',
+      1: '教材を読み直して、もう一度挑戦してみてください。',
+      0: '教材を読み直して、もう一度挑戦してみてください。',
+    };
+    document.getElementById('scoreMsg').textContent = msgs[total] || '';
+    panel.classList.add('show');
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+  }
+</script>
+</body>
+</html>
